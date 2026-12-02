@@ -212,11 +212,10 @@ export default function proxy(req: NextRequest) {
     }
   }
 
-  // 4. Puerto Rico / unknown non-US areas removed (Section 10)
-  if (parts.length === 2 && parts[0] === "locations" && !KEPT_STATES.has(parts[1])) {
-    if (parts[1] === "pr") {
-      return gone404Response("Puerto Rico");
-    }
+  // 4. Unknown / non-US states: 410 Gone (was PR-only; extended Nov 26 audit
+  //    so no /locations/... URL can ever 404 — NV/ND/DC/typos included)
+  if (parts.length <= 3 && parts[0] === "locations" && !KEPT_STATES.has(parts[1] ?? "")) {
+    return gone404Response("non-US or removed area");
   }
 
   // 5. 404 monitor (Section 6.7): log every URL that will render the 404 page.

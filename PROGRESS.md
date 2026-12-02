@@ -1405,3 +1405,16 @@ skipped, 0 errors, 14s). Hits-increment bug fixed (flush now increments the
 real file value). Test proof at commit time: 301 live via API, 410 works,
 inactive ignored, query strings passed, loop blocked, hits increment.
 Staging push 102526a.
+
+## Phase 1 — staging removed (Nov 26)
+
+- Deleted the staging git-branch deployment (cascade-website-50xum04d7) + all
+  20 stale preview deployments via vercel rm (--confirm-name flow).
+- Deleted the `staging` branch on GitHub — Vercel can never rebuild it.
+- Staging URL now 404. Only origin/main remains. Production/preview env vars
+  (ADMIN_PASSWORD, STAGING) untouched on the project for the production phase.
+- Localhost server intact (port 3210, all admin modules + data).
+- NEXT (owner-approved plan): Phase 2 production setup — remove STAGING env
+  (removes all noindex), add BLOB_READ_WRITE_TOKEN, ADMIN_COOKIE_SECURE=1,
+  optional RESEND_API_KEY/QUOTE_TO_EMAIL, then push main to production,
+  then DNS + Search Console.

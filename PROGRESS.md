@@ -1418,3 +1418,18 @@ Staging push 102526a.
   (removes all noindex), add BLOB_READ_WRITE_TOKEN, ADMIN_COOKIE_SECURE=1,
   optional RESEND_API_KEY/QUOTE_TO_EMAIL, then push main to production,
   then DNS + Search Console.
+
+## Phase 2 — production setup, pre-deploy part (Nov 26)
+
+- STAGING env removed from Vercel (Production + Preview) — the production
+  noindex (proxy header, robots block) is gone once the site deploys.
+  ADMIN_COOKIE_SECURE=1 added to Production + Preview.
+- NO production push (owner: later).
+- 404 audit vs the live old site's full sitemap (26,635 URLs from
+  cascadecharterbus.com/sitemap.xml): every single URL verified against the
+  new build — 754 kept pages 200, /terms//sms-terms/ 301 to /termsandconditions/,
+  25,879 removed cities/PR/unknown states 410, ZERO 404s. Fix commits:
+  proxy 410s ANY unknown /locations/{state}/ 2-3-part URL (was 404 for
+  NV/ND/DC/typos); legacy rules /terms/ + /sms-terms/ -> 301 T&C.
+- All 792 new-sitemap pages verified 200 (0 non-200).
+- Blog in prod: durable writes need BLOB_READ_WRITE_TOKEN (owner dashboard step).

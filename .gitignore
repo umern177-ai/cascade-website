@@ -20,6 +20,7 @@ servicespictures/
 # environment / secrets
 .env
 .env*
+!.env.vps-sample
 
 # editor
 .vscode/settings.json
@@ -30,4 +31,3 @@ tsconfig.tsbuildinfo
 nul
 
 .vercel
-.env*

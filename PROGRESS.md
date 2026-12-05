@@ -1433,3 +1433,23 @@ Staging push 102526a.
   NV/ND/DC/typos); legacy rules /terms/ + /sms-terms/ -> 301 T&C.
 - All 792 new-sitemap pages verified 200 (0 non-200).
 - Blog in prod: durable writes need BLOB_READ_WRITE_TOKEN (owner dashboard step).
+
+## Go-live: Hostinger VPS plan approved (Dec 5)
+
+- Decision: everything on the owner's Hostinger account. NO Vercel anywhere.
+  Site runs on a Hostinger VPS (Ubuntu 24.04, nginx + PM2 + certbot SSL).
+- Vercel Blob dropped: store.ts verified to run pure local-disk without
+  BLOB_READ_WRITE_TOKEN (Blob calls no-op) — VPS keeps its disk, so admin
+  data is durable with zero code changes.
+- Phase 0 prep done: scripts/deploy-vps.sh (pull+ci+build+pm2 restart),
+  .env.vps-sample (production env: ADMIN_PASSWORD escaped form, ADMIN_COOKIE_SECURE=1,
+  optional RESEND/QUOTE_TO_EMAIL/GSC; NO ADMIN_ONLY, NO STAGING — site indexable),
+  .gitignore exception for the sample (removed a duplicate .env* that would
+  have overridden it), cascade-admin-data.zip (all data/admin/*.json —
+  gitignored files, so the VPS clone arrives without them; zip kept OUTSIDE
+  the repo at Desktop\Cascade, contains leads/users data).
+- NEXT: owner pastes setup command blocks in hPanel browser terminal
+  (Node 22, nginx+certbot+ufw+swap, git clone with read-only PAT,
+  config, first build + PM2 + nginx), then Hostinger DNS zone rebuild
+  (VPS IP + Gmail MX/SPF/DKIM) + NS flip, certbot SSL, full go-live
+  verification run.

@@ -1475,3 +1475,11 @@ Staging push 102526a.
   first deploy (runtime files may be reset on deploy; backup zip kept
   outside repo on Desktop\Cascade), DNS records + zone-before-NS-flip
   order, verification + rollback.
+
+- Housekeeping at owner request (workflow emails were arriving): removed the
+  unused VPS path entirely — .github/workflows/deploy-vps.yml,
+  scripts/deploy-vps.sh, .env.vps-sample, docs/golive-hostinger-steps.md all
+  deleted from the repo; footnote removed from hostinger-webapp-deploy.md.
+  GitHub deletes the workflow on this push, which stops the failure emails.
+  Deploy path is now Hostinger "Web App" only (docs/hostinger-webapp-deploy.md);
+  owner may also use Web App "Upload files" (zip) instead of GitHub import.

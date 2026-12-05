@@ -1453,3 +1453,9 @@ Staging push 102526a.
   config, first build + PM2 + nginx), then Hostinger DNS zone rebuild
   (VPS IP + Gmail MX/SPF/DKIM) + NS flip, certbot SSL, full go-live
   verification run.
+- Owner asked for hPanel Git deployment; explained it cannot serve Node.js;
+  set up GitHub Actions auto-deploy instead (.github/workflows/deploy-vps.yml,
+  appleboy/ssh-action -> scripts/deploy-vps.sh; secrets VPS_HOST + VPS_SSH_KEY).
+- Full owner checklist committed: docs/golive-hostinger-steps.md (Blocks 1-8,
+  DNS zone rebuild, certbot, rollback). Clone keeps the read-only PAT in the
+  remote URL (needed by future git pulls).

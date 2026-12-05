@@ -1,0 +1,30 @@
+# Deploys to the Hostinger VPS on every push to main.
+# Requires two repository secrets (owner adds them in GitHub → Settings →
+# Secrets and variables → Actions):
+#   VPS_HOST      - the VPS IP address
+#   VPS_SSH_KEY   - the contents of /root/.ssh/deploy_key on the VPS
+# (created during setup, see docs/golive-hostinger-steps.md Block 8)
+name: Deploy (Hostinger VPS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect to VPS and run deploy script
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: root
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd /var/www/cascade
+            bash scripts/deploy-vps.sh

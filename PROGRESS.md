@@ -1459,3 +1459,19 @@ Staging push 102526a.
 - Full owner checklist committed: docs/golive-hostinger-steps.md (Blocks 1-8,
   DNS zone rebuild, certbot, rollback). Clone keeps the read-only PAT in the
   remote URL (needed by future git pulls).
+
+## Path switch: Hostinger "Web App" (owner decision, Dec 5)
+
+- Owner confirmed their Hostinger plan serves Node.js via hPanel "Web App"
+  (GitHub import, auto-deploy per push). VPS path kept only as an
+  alternative (docs/golive-hostinger-steps.md, workflow deploy-vps.yml left
+  in place but unused — Actions shows a harmless red run until disabled).
+- package.json: "start" now plain `next start` — the Web App platform
+  assigns its own PORT; hardcoded -p 3100 would have broken serving there.
+- docs/hostinger-webapp-deploy.md — exact owner card: Web App settings
+  (Node 22, npm ci / npm run build / npm start), env vars typed PLAIN
+  (cascade$$7890 without backslashes — that trick was .env-file-only;
+  NOT setting ADMIN_ONLY/STAGING = site indexable), admin-data check after
+  first deploy (runtime files may be reset on deploy; backup zip kept
+  outside repo on Desktop\Cascade), DNS records + zone-before-NS-flip
+  order, verification + rollback.
